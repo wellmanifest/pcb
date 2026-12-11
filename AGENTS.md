@@ -1,23 +1,20 @@
 # AGENTS.md
 
-This repository is the **HOME** pack for PCB/schematic style standardization
-(`wellmanifest/pcb`).
+<!-- wellmanifest:source-links:v1 -->
+## Managed standard sources
 
-HOME vs ADOPT: `HOME wellmanifest`, `shape domain_pack`. EDA viewers, digital
-threads and CI runners (e.g. `maskservice/viewer`, `digitaltwin-run/twinstudio`)
-**ADOPT** this pack. They must not keep a second style SSOT as constants in
-their own source.
+- Repository: `wellmanifest/pcb`
+- Local adoption manifest: [.governance/manifest.json](.governance/manifest.json)
+- Host contract: [.governance/agent-hosts.json](.governance/agent-hosts.json)
 
-Closed vocabulary: `HOME` wellmanifest|subactor|semcod;
-`SHAPE` domain_pack|runtime_service|both; `ADOPT` wellmanifest/pcb.
+<!-- end wellmanifest:source-links:v1 -->
 
-The rule vocabulary is closed as well. An adopter that needs a new rule adds it
-here first — a profile naming an unknown rule must fail loudly, never degrade
-into a rule that silently does nothing.
+This repository follows the `wellmanifest/new-project` policy-as-code standard.
+Fail-closed. Do not write code until this contract is followed.
 
-This pack is **propose-only**: it describes the profile document, the rule
-vocabulary and the regression gate. It does not modify KiCad sources, does not
-route copper and does not replace DRC or ERC — those stay required gates after
-any accepted change.
-
-Prefer `$id` host `https://wellmanifest.com/schemas/...` (no release tags in `$id`).
+1. Read `AGENTS.md` and `.governance/manifest.json`.
+2. Allocate tickets only through `./project/new-ticket.sh`. Never commit on `main` or a dirty primary checkout.
+3. Work in a canonical worktree v5 (`.worktrees/ticket-NNN--slug`).
+4. Stay inside that ticket's `intent.json` `allowedPaths`.
+5. Put every final result in the owning repository through its ticket: reports and analyses under `docs/` per `wellmanifest/docs`, error runbooks under `errors/` per `wellmanifest/logs`, and runtime leases under `.subactor/leases/`. Never leave outputs or state only in `~/.local/state`, `/tmp`, or scratchpads.
+6. Run `./project/governance-check.sh` before claiming done.
