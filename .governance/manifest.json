@@ -125,7 +125,13 @@
           "events/**",
           "error/**",
           "models/**",
-          "proto/**"
+          "proto/**",
+          "dsl-manifest.json",
+          "pcb-standard.json",
+          "schemas/**",
+          "examples/**",
+          "scripts/validate.py",
+          "scripts/validate.sh"
         ]
       },
       "interfaces": {
