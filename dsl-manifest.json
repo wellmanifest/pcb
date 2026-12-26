@@ -40,10 +40,12 @@
     ]
   },
   "ownedPaths": [
+    "dsl-manifest.json",
+    "README.md",
     "pcb-standard.json",
-    "schemas",
-    "examples",
-    "docs"
+    "schemas/**",
+    "examples/**",
+    "docs/**"
   ],
   "artifacts": [
     {
@@ -230,7 +232,7 @@
   "semantics": {
     "effectModel": "propose-only",
     "unknownPolicy": "reject",
-    "authoritySchema": "wellmanifest.pcb/context/v1"
+    "authoritySchema": null
   },
   "llm": {
     "mode": "none",
