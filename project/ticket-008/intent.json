@@ -1,0 +1,76 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-008",
+  "summary": "Add closed read-only operations/dockuri.json manifest and test",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-008/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "ce3fc13ba20b6f3fecc1fd2d6e0585fd4bb9559f",
+    "targetBranch": "main",
+    "outcome": "Add a closed, read-only, catalog-only operations/dockuri.json declaring pcb_validate_standard and operations/test_dockuri_manifest.py verifying schema, secret hygiene, signature, and live main() == 0 invocation.",
+    "nonGoals": [
+      "Do not modify scripts/validate.py, schemas, or dsl-manifest.json",
+      "No runtime dependency additions"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Register scripts/validate.py:main under proc://wellmanifest-pcb/standard/validate/v1 as a read-only catalog entry with grants_execution_authority=false.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json",
+            "operations/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket branch commit or close the pull request before merge."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check operations/test_dockuri_manifest.py",
+          "python3 -B scripts/validate.py",
+          "python3 -B -m unittest discover -s operations -q"
+        ],
+        "evidence": "project/ticket-008/README.md"
+      }
+    ]
+  }
+}
