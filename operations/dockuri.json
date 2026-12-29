@@ -1,0 +1,27 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-pcb",
+  "repository": "https://github.com/wellmanifest/pcb",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "pcb_validate_standard",
+      "name": "pcb_validate_standard",
+      "uri": "proc://wellmanifest-pcb/standard/validate/v1",
+      "desc": "Run read-only structural and digest validation of the wellmanifest/pcb standard package.",
+      "effects": ["read"],
+      "runtimeRef": "scripts/validate.py:main",
+      "tags": ["pcb", "standard", "validate", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "integer"
+      }
+    }
+  ]
+}
